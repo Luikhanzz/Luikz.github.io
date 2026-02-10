@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conceptos Básicos - Guía Visual Basic</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f1e8 0%, #e8dcc8 100%);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* ANIMACIÓN DE LETRAS */
+        @keyframes float-letter {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            25% { transform: translateY(-10px) rotate(2deg); }
+            50% { transform: translateY(-15px) rotate(0deg); }
+            75% { transform: translateY(-8px) rotate(-2deg); }
+        }
+
+        @keyframes glow {
+            0%, 100% { text-shadow: 0 0 10px rgba(31, 60, 136, 0.5); }
+            50% { text-shadow: 0 0 20px rgba(31, 60, 136, 0.8), 0 0 30px rgba(31, 60, 136, 0.6); }
+        }
+
+        h1, h2, h3 {
+            color: #1f3c88;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        h1 {
+            font-size: 3.5em;
+            margin-bottom: 15px;
+            animation: glow 3s ease-in-out infinite;
+            color: #1f3c88;
+        }
+
+        .letter-animate {
+            display: inline-block;
+            animation: float-letter 2s ease-in-out infinite;
+        }
+
+        h2 {
+            font-size: 2.2em;
+            margin-bottom: 20px;
+            border-bottom: 4px solid #1f3c88;
+            padding-bottom: 12px;
+            position: relative;
+        }
+
+        h2::before {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #1f3c88, #4a90e2, #1f3c88);
+            border-radius: 2px;
+            animation: shimmer 2s infinite;
+        }
+
+        @keyframes shimmer {
+            0%, 100% { width: 0; left: 0; }
+            50% { width: 100%; }
+            100% { width: 0; right: 0; left: auto; }
+        }
+
+        h3 {
+            font-size: 1.4em;
+            margin-top: 25px;
+            margin-bottom: 15px;
+            color: #2d5aa8;
+        }
+
+        /* HEADER */
+        header {
+            background: linear-gradient(135deg, #FFEBCD 0%, #FFE4B5 100%);
+            color: #1f3c88;
+            text-align: center;
+            padding: 60px 20px;
+            box-shadow: 0 15px 35px rgba(255, 235, 205, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: rgba(255, 235, 205, 0.2);
+            border-radius: 50%;
+            top: -100px;
+            right: -50px;
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        header::after {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: rgba(255, 235, 205, 0.15);
+            border-radius: 50%;
+            bottom: -80px;
+            left: -50px;
+            animation: pulse 5s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        header p {
+            font-size: 1.3em;
+            opacity: 0.95;
+            position: relative;
+            z-index: 1;
+            font-weight: 300;
+            letter-spacing: 0.5px;
+            color: #000;
+        }
+
+        /* NAVEGACIÓN */
+        .top-nav {
+            background: linear-gradient(180deg, #FFEBCD 0%, #FFE4B5 100%);
+            box-shadow: 0 8px 20px rgba(255, 235, 205, 0.3);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .top-nav ul {
+            display: flex;
+            flex-wrap: wrap;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            justify-content: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .top-nav ul li {
+            margin: 0;
+            flex: 1;
+            min-width: 160px;
+        }
+
+        .top-nav ul li a {
+            display: block;
+            padding: 18px 20px;
+            color: #1f3c88;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95em;
+            transition: all 0.3s ease;
+            border-bottom: 4px solid transparent;
+            text-align: center;
+            position: relative;
+        }
+
+        .top-nav ul li a::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #1f3c88, #4a90e2);
+            transition: width 0.3s ease;
+        }
+
+        .top-nav ul li a:hover {
+            background-color: rgba(31, 60, 136, 0.1);
+            transform: translateY(-3px);
+        }
+
+        .top-nav ul li a:hover::before {
+            width: 100%;
+        }
+
+        .top-nav ul li a.active {
+            background: linear-gradient(180deg, #FFE4B5 0%, #FFEBCD 100%);
+            border-bottom-color: #1f3c88;
+            color: #1f3c88;
+            font-weight: 700;
+        }
+
+        /* CONTAINER */
+        .container {
+            max-width: 1200px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+
+        /* SUBTEMAS */
+        .subtema {
+            background: linear-gradient(135deg, #ffffff 0%, #faf9f7 100%);
+            border-left: 6px solid #1f3c88;
+            padding: 40px;
+            margin: 30px 0;
+            border-radius: 15px;
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 8px 25px rgba(31, 60, 136, 0.12);
+            position: relative;
+            overflow: hidden;
+            animation: slideUp 0.6s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .subtema::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #1f3c88, transparent);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .subtema:hover {
+            background: linear-gradient(135deg, #ffffff 0%, #f5f3f0 100%);
+            transform: translateY(-8px);
+            box-shadow: 0 20px 45px rgba(31, 60, 136, 0.2);
+            border-left-color: #4a90e2;
+        }
+
+        .subtema:hover::before {
+            opacity: 1;
+        }
+
+        .subtema p {
+            color: #555;
+            margin-bottom: 18px;
+            font-size: 1.08em;
+            line-height: 1.9;
+        }
+
+        .subtema ul {
+            margin-left: 30px;
+            margin-bottom: 20px;
+        }
+
+        .subtema li {
+            margin-bottom: 15px;
+            color: #666;
+            font-size: 1.06em;
+            transition: all 0.3s ease;
+            padding-left: 10px;
+        }
+
+        .subtema li:hover {
+            color: #1f3c88;
+            padding-left: 20px;
+            font-weight: 500;
+        }
+
+        /* SECCIONES CON COLORES DIFERENTES */
+        #intro_programacion { border-left-color: #ff6b6b; }
+        #intro_programacion:hover { border-left-color: #ff8787; box-shadow: 0 20px 45px rgba(255, 107, 107, 0.15); }
+
+        #que_es_programar { border-left-color: #4ecdc4; }
+        #que_es_programar:hover { border-left-color: #6ee7de; box-shadow: 0 20px 45px rgba(78, 205, 196, 0.15); }
+
+        #algoritmos_logica { border-left-color: #7c3aed; }
+        #algoritmos_logica:hover { border-left-color: #a78bfa; box-shadow: 0 20px 45px rgba(124, 58, 237, 0.15); }
+
+        #programacion_estructurada { border-left-color: #f59e0b; }
+        #programacion_estructurada:hover { border-left-color: #fbbf24; box-shadow: 0 20px 45px rgba(245, 158, 11, 0.15); }
+
+        #entorno_vb { border-left-color: #10b981; }
+        #entorno_vb:hover { border-left-color: #34d399; box-shadow: 0 20px 45px rgba(16, 185, 129, 0.15); }
+
+        #estructura_programa { border-left-color: #0ea5e9; }
+        #estructura_programa:hover { border-left-color: #38bdf8; box-shadow: 0 20px 45px rgba(14, 165, 233, 0.15); }
+
+        #sintaxis_basica { border-left-color: #ec4899; }
+        #sintaxis_basica:hover { border-left-color: #f472b6; box-shadow: 0 20px 45px rgba(236, 72, 153, 0.15); }
+
+        #errores_comunes { border-left-color: #06b6d4; }
+        #errores_comunes:hover { border-left-color: #22d3ee; box-shadow: 0 20px 45px rgba(6, 182, 212, 0.15); }
+
+        /* MEDIA CONTENT */
+        .media-container {
+            margin: 25px 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .image-box, .video-box, .code-box {
+            background: linear-gradient(135deg, #f0ebe0 0%, #e5dfd5 100%);
+            border: 2px solid #1f3c88;
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            min-height: 250px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            color: #1f3c88;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .image-box:hover, .video-box:hover, .code-box:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 35px rgba(31, 60, 136, 0.2);
+            border-color: #4a90e2;
+        }
+
+        .image-box img, .video-box video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .media-placeholder {
+            text-align: center;
+            font-size: 3em;
+            color: #4a90e2;
+        }
+
+        /* BOTÓN VOLVER AL INICIO */
+        #scrollToTop {
+            position: fixed;
+            bottom: 40px;
+            right: 40px;
+            width: 55px;
+            height: 55px;
+            background: linear-gradient(135deg, #1f3c88 0%, #162447 100%);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 24px;
+            display: none;
+            z-index: 999;
+            box-shadow: 0 6px 20px rgba(31, 60, 136, 0.4);
+            transition: all 0.3s ease;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #scrollToTop:hover {
+            transform: scale(1.15);
+            box-shadow: 0 10px 30px rgba(31, 60, 136, 0.5);
+        }
+
+        /* TABLA DE CONTENIDOS */
+        .table-of-contents {
+            background: linear-gradient(135deg, #ffffff 0%, #faf9f7 100%);
+            border-left: 6px solid #1f3c88;
+            padding: 30px;
+            margin-bottom: 40px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(31, 60, 136, 0.15);
+        }
+
+        .table-of-contents h3 {
+            color: #1f3c88;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+        }
+
+        .table-of-contents ul {
+            list-style: none;
+            margin-left: 0;
+        }
+
+        .table-of-contents li {
+            margin-bottom: 10px;
+        }
+
+        .table-of-contents a {
+            color: #1f3c88;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .table-of-contents a:hover {
+            color: #4a90e2;
+            transform: translateX(8px);
+        }
+
+        /* DARK MODE TOGGLE */
+        #darkModeToggle {
+            position: fixed;
+            top: 25px;
+            right: 25px;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #1f3c88 0%, #162447 100%);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 22px;
+            z-index: 1000;
+            box-shadow: 0 6px 20px rgba(31, 60, 136, 0.4);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #darkModeToggle:hover {
+            transform: scale(1.1) rotate(20deg);
+            box-shadow: 0 8px 25px rgba(31, 60, 136, 0.5);
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            header {
+                padding: 40px 15px;
+            }
+
+            header h1 {
+                font-size: 2.3em;
+            }
+
+            header p {
+                font-size: 1.1em;
+            }
+
+            .top-nav ul {
+                flex-direction: column;
+            }
+
+            .top-nav ul li {
+                min-width: 100%;
+            }
+
+            .top-nav ul li a {
+                padding: 14px 15px;
+                font-size: 0.9em;
+            }
+
+            .subtema {
+                padding: 25px;
+                margin: 20px 0;
+            }
+
+            h2 {
+                font-size: 1.7em;
+            }
+
+            .media-container {
+                grid-template-columns: 1fr;
+            }
+
+            #scrollToTop {
+                width: 50px;
+                height: 50px;
+                bottom: 30px;
+                right: 30px;
+                font-size: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            header {
+                padding: 30px 12px;
+            }
+
+            header h1 {
+                font-size: 1.8em;
+            }
+
+            header p {
+                font-size: 1em;
+            }
+
+            .subtema {
+                padding: 18px;
+                border-radius: 10px;
+            }
+
+            h2 {
+                font-size: 1.4em;
+            }
+
+            h3 {
+                font-size: 1.1em;
+            }
+        }
+
+        /* DARK MODE */
+        body.dark-mode {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #e0e0e0;
+        }
+
+        body.dark-mode h1, body.dark-mode h2, body.dark-mode h3 {
+            color: #90caf9;
+        }
+
+        body.dark-mode .subtema {
+            background: linear-gradient(135deg, #1e1e2e 0%, #242433 100%);
+            color: #e0e0e0;
+            border-left-color: #64b5f6;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        body.dark-mode .subtema:hover {
+            background: linear-gradient(135deg, #252535 0%, #2a2a3a 100%);
+            box-shadow: 0 20px 45px rgba(100, 181, 246, 0.2);
+        }
+
+        body.dark-mode .subtema p, body.dark-mode .subtema li {
+            color: #d0d0d0;
+        }
+
+        body.dark-mode .image-box, body.dark-mode .video-box, body.dark-mode .code-box {
+            background: linear-gradient(135deg, #2a2a3a 0%, #252535 100%);
+            border-color: #64b5f6;
+            color: #90caf9;
+        }
+
+        body.dark-mode .table-of-contents {
+            background: linear-gradient(135deg, #1e1e2e 0%, #242433 100%);
+            border-left-color: #64b5f6;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        body.dark-mode .table-of-contents a {
+            color: #64b5f6;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>
+            <span class="letter-animate">F</span><span class="letter-animate">o</span><span class="letter-animate">r</span><span class="letter-animate">m</span><span class="letter-animate">u</span><span class="letter-animate">l</span><span class="letter-animate">a</span><span class="letter-animate">r</span><span class="letter-animate">i</span><span class="letter-animate">o</span><span class="letter-animate">s</span>
+            <span class="letter-animate">y</span>
+            <span class="letter-animate">C</span><span class="letter-animate">o</span><span class="letter-animate">n</span><span class="letter-animate">t</span><span class="letter-animate">r</span><span class="letter-animate">o</span><span class="letter-animate">l</span><span class="letter-animate">e</span><span class="letter-animate">s</span>
+        </h1>
+        <p>💻 Formularios y Controles Básicos en Visual Basic 6.0</p>
+    </header>
+
+    <nav class="top-nav">
+        <ul>
+            <li><a href="index.html">🏠 Inicio</a></li>
+            <li><a href="ConceptosBásicos.html">🧩 Conceptos Básicos</a></li>
+            <li><a href="Formularios y controles.html" class="active">🧱 Formularios y Controles</a></li>
+            <li><a href="Variables tipos de datos  y Operadores.html">📊 Variables, Tipos de Datos y Operadores</a></li>
+            <li><a href="Eventos y Estructuras de controles.html">⚙️ Eventos y Estructuras de Control</a></li>
+        </ul>
+    </nav>
+
+   <main class="container">
+
+    <!-- FORMULARIOS -->
+    <div class="subtema" id="formularios_vb6">
+        <h2>🧱 ¿Qué es un Form en Visual Basic 6.0?</h2>
+        <p>Un Form (Formulario) es la ventana principal donde se desarrolla la aplicación. Es el contenedor donde se colocan los controles y donde el usuario interactúa con el programa.</p>
+        <p>Todo programa en VB6 necesita al menos un formulario. Cuando se crea un proyecto Standard EXE, aparece automáticamente <strong>Form1</strong>.</p>
+
+        <h3>🔹 Propiedades principales del Formulario</h3>
+        <ul>
+            <li><strong>Name:</strong> Nombre interno usado en el código.</li>
+            <li><strong>Caption:</strong> Texto que aparece en la barra superior.</li>
+            <li><strong>BackColor:</strong> Color de fondo.</li>
+            <li><strong>Font:</strong> Tipo y tamaño de letra.</li>
+        </ul>
+
+        <h3>📌 Diferencia entre Name y Caption</h3>
+        <p><strong>Name</strong> lo usa el programador en el código.</p>
+        <p><strong>Caption</strong> lo ve el usuario en pantalla.</p>
+    </div>
+
+    <!-- CONTROLES -->
+    <div class="subtema" id="controles_vb6">
+        <h2>🎛 Controles Básicos en VB6</h2>
+
+        <ul>
+            <li><strong>Label:</strong> Muestra texto informativo.</li>
+            <li><strong>TextBox:</strong> Permite ingresar datos.</li>
+            <li><strong>CommandButton:</strong> Ejecuta acciones.</li>
+            <li><strong>Frame:</strong> Agrupa controles.</li>
+            <li><strong>OptionButton:</strong> Permite una sola selección.</li>
+            <li><strong>CheckBox:</strong> Permite múltiples selecciones.</li>
+            <li><strong>ListBox:</strong> Muestra lista de datos.</li>
+            <li><strong>PictureBox:</strong> Muestra imágenes.</li>
+        </ul>
+
+        <h3>🎨 Propiedades importantes</h3>
+        <ul>
+            <li><strong>Text</strong></li>
+            <li><strong>Enabled</strong></li>
+            <li><strong>Visible</strong></li>
+            <li><strong>BackColor</strong></li>
+            <li><strong>ForeColor</strong></li>
+        </ul>
+    </div>
+
+    <!-- EVENTO -->
+    <div class="subtema" id="evento_click">
+        <h2>⚡ Evento más importante en VB6</h2>
+        <p>El evento más usado es el evento Click del botón.</p>
+
+<pre>
+Private Sub Command1_Click()
+
+End Sub
+</pre>
+
+        <p>Todo lo que se escriba dentro se ejecutará cuando el usuario haga clic.</p>
+    </div>
+
+    <div class="subtema" id="pasos_vb6">
+
+    <h3>🟢 Paso 1: Crear un nuevo proyecto</h3>
+
+    <ol>
+        <li>Abre <strong>Visual Basic 6.0</strong>.</li>
+        <li>En la ventana inicial, selecciona la opción <strong>Standard EXE</strong>.</li>
+        <li>Haz clic en <strong>Open</strong>.</li>
+          <img src="img10.jpeg" height="200px">
+        <li>Guarda el proyecto desde el menú:
+            <ul>
+                <li><strong>File → Save Project As</strong></li>
+            </ul>
+              <img src="img11.jpeg" height="340px">
+        </li>
+        <li>Asigna un nombre al proyecto (por ejemplo: <em>RegistroUsuario</em>).</li>
+    </ol>
+      <img src="img12.jpeg" height="150px">
+
+    <p><strong>🔎 Resultado:</strong> Se crea un proyecto nuevo con un formulario por defecto.</p>
+
+    <hr>
+
+    <h3>🟢 Paso 2: Configurar el formulario</h3>
+
+    <p><strong>📸 Captura sugerida:</strong> Propiedades del formulario</p>
+
+    <ol>
+        <li>Selecciona el formulario.</li>
+        <li>En la ventana <strong>Properties</strong>, cambia:</li>
+    </ol>
+
+    <ul>
+        <li><strong>Name:</strong> frmRegistro</li>
+        <li><strong>Caption:</strong> Registro de Usuario</li>
+    </ul>
+      <img src="img13.jpeg" height="350px">
+
+    <p><strong>🔎 Resultado:</strong> El formulario ahora tiene un nombre técnico y un título visible adecuado.</p>
+
+    <hr>
+
+    <h3>🟢 Paso 3: Agregar controles al formulario</h3>
+
+    <p><strong>📸 Captura sugerida:</strong> Formulario con los controles colocados</p>
+
+    <h4>1️⃣ Etiqueta (Label)</h4>
+    <ul>
+        <li>Agrega un <strong>Label</strong>.</li>
+        <li>Cambia su propiedad <strong>Caption</strong> a:</li>
+    </ul>
+
+    <pre>Nombre:</pre>
+    <br>
+
+    <h4>2️⃣ Cuadro de texto (TextBox)</h4>
+    <ul>
+        <li>Agrega un <strong>TextBox</strong>.</li>
+        <li>Cambia la propiedad:</li>
+    </ul>
+
+    <ul>
+        <li><strong>Name:</strong> txtNombre</li>
+    </ul>
+
+    <p>👉 Aquí el usuario escribirá su nombre.</p>
+
+    <h4>3️⃣ Marco para género (Frame)</h4>
+    <ul>
+        <li>Agrega un <strong>Frame</strong>.</li>
+        <li>Cambia su <strong>Caption</strong> a:</li>
+    </ul>
+
+    <pre>Género</pre>
+    <br>
+
+    <p><strong>📌 Dentro del Frame agrega:</strong></p>
+
+    <ul>
+        <li>
+            <strong>🔘 OptionButton Masculino</strong>
+            <ul>
+                <li>Name: optMasculino</li>
+                <li>Caption: Masculino</li>
+            </ul>
+        </li>
+        <li>
+            <strong>🔘 OptionButton Femenino</strong>
+            <ul>
+                <li>Name: optFemenino</li>
+                <li>Caption: Femenino</li>
+            </ul>
+        </li>
+    </ul>
+
+    <p>👉 Los <strong>OptionButton</strong> permiten seleccionar solo una opción.</p>
+
+    <h4>4️⃣ Casillas de hobbies (CheckBox)</h4>
+    <p>Agrega dos <strong>CheckBox</strong> fuera del Frame o debajo de él:</p>
+
+    <ul>
+        <li>
+            <strong>🎵 CheckBox Música</strong>
+            <ul>
+                <li>Name: chkMusica</li>
+                <li>Caption: Música</li>
+            </ul>
+        </li>
+        <li>
+            <strong>⚽ CheckBox Deporte</strong>
+            <ul>
+                <li>Name: chkDeporte</li>
+                <li>Caption: Deporte</li>
+            </ul>
+        </li>
+    </ul>
+
+    <p>👉 Los <strong>CheckBox</strong> permiten seleccionar una o varias opciones.</p>
+
+    <h4>5️⃣ Botón de acción (CommandButton)</h4>
+    <ul>
+        <li>Agrega un <strong>CommandButton</strong>.</li>
+        <li>Cambia la propiedad:</li>
+    </ul>
+
+    <ul>
+        <li><strong>Name:</strong> cmdMostrar</li>
+        <li><strong>Caption:</strong> Mostrar Datos</li>
+    </ul>
+      <img src="img14.jpeg" height="300px">
+
+    <p>🔎 Este botón ejecutará el código principal.</p>
+
+    <hr>
+
+    <h3>🟢 Paso 4: Programar el botón</h3>
+
+    <p><strong>📸 Captura sugerida:</strong> Ventana de código</p>
+
+    <p>Haz doble clic sobre el botón <strong>Mostrar Datos</strong> y escribe el siguiente código:</p>
+
+<pre>
+Private Sub cmdMostrar_Click()
+
+    Dim genero As String
+    Dim hobbies As String
+    
+    If optMasculino.Value = True Then
+        genero = "Masculino"
+    ElseIf optFemenino.Value = True Then
+        genero = "Femenino"
+    End If
+    
+    If chkMusica.Value = 1 Then
+        hobbies = hobbies & " Música"
+    End If
+    
+    If chkDeporte.Value = 1 Then
+        hobbies = hobbies & " Deporte"
+    End If
+    
+    MsgBox "Nombre: " & txtNombre.Text & vbCrLf & _
+           "Género: " & genero & vbCrLf & _
+           "Hobbies: " & hobbies
+
+End Sub
+ <img src="img15.jpeg" height="350px">
+
+</pre>
+
+    <h4>🧠 Explicación del código</h4>
+    <ul>
+        <li><strong>Dim genero, hobbies:</strong> Variables para guardar los datos.</li>
+        <li><strong>OptionButton:</strong> Se usa para identificar el género seleccionado.</li>
+        <li><strong>CheckBox:</strong> Se usa para concatenar hobbies.</li>
+        <li><strong>MsgBox:</strong> Muestra el resultado final.</li>
+        <li><strong>vbCrLf:</strong> Salto de línea.</li>
+    </ul>
+
+    <hr>
+
+    <h3>🟢 Paso 5: Ejecutar el programa</h3>
+
+    <p><strong>📸 Captura sugerida:</strong> Programa en ejecución</p>
+
+    <ol>
+        <li>Presiona la tecla <strong>F5</strong>.</li>
+        <li>Ingresa un nombre.</li>
+        <li>Selecciona un género.</li>
+        <li>Marca uno o más hobbies.</li>
+        <li>Presiona <strong>Mostrar Datos</strong>.</li>
+    </ol>
+
+    <p><strong>🔎 Resultado:</strong> Aparece un mensaje con la información ingresada.</p>
+     <img src="img16.jpeg" height="350px">
+
+    <hr>
+
+    <h3>🧠 ¿Qué conceptos se aplicaron?</h3>
+    <ul>
+        <li>Formularios</li>
+        <li>Propiedades de controles</li>
+        <li>TextBox</li>
+        <li>Label</li>
+        <li>Frame</li>
+        <li>OptionButton</li>
+        <li>CheckBox</li>
+        <li>CommandButton</li>
+        <li>Evento Click</li>
+        <li>Variables</li>
+        <li>Concatenación de texto</li>
+        <li>Mensajes emergentes (MsgBox)</li>
+    </ul>
+
+</div>
+<div class="subtema" id="juego_educaplay">
+            <h2>🎮 Juego Interactivo - Educaplay</h2>
+            <p>¡Pon a prueba tus conocimientos sobre: Formularios y Controles Básicos en Visual Basic 6.0 </p>
+            <div class="game-container">
+                <div class="game-box">
+                 <center>   <iframe allow="fullscreen; autoplay; allow-top-navigation-by-user-activation" allowfullscreen width="795" height="690" frameborder="0" src="https://es.educaplay.com/juego/27734718-conceptos_basicos_de_form_en_vb6.html"></iframe></center>
+</main>
+
+    <button id="scrollToTop">↑</button>
+
+    <script>
+
+      // ============================================
+        // ANIMACIÓN DE LETRAS CON RETRASO
+        // ============================================
+        const letters = document.querySelectorAll('.letter-animate');
+        letters.forEach((letter, index) => {
+            letter.style.animationDelay = `${index * 0.1}s`;
+        });
+
+        // ============================================
+        // NAVEGACIÓN ACTIVA
+        // ============================================
+        function setActiveNavigation() {
+            const links = document.querySelectorAll('.top-nav ul li a');
+            const currentUrl = location.href;
+
+            links.forEach(link => {
+                link.classList.remove('active');
+                if (link.href === currentUrl) {
+                    link.classList.add('active');
+                }
+            });
+        }
+
+        setActiveNavigation();
+        window.addEventListener('hashchange', setActiveNavigation);
+
+        // ============================================
+        // SCROLL SUAVE
+        // ============================================
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // ============================================
+        // ANIMACIÓN CON INTERSECTION OBSERVER
+        // ============================================
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        const subtemas = document.querySelectorAll('.subtema');
+        subtemas.forEach(subtema => {
+            subtema.style.opacity = '0';
+            subtema.style.transform = 'translateY(20px)';
+            observer.observe(subtema);
+        });
+
+        // ============================================
+        // TABLA DE CONTENIDOS DINÁMICA
+        // ============================================
+        function generateTableOfContents() {
+            const main = document.querySelector('main');
+            const headings = main.querySelectorAll('h2');
+            
+            if (headings.length === 0) return;
+
+            const tocContainer = document.createElement('div');
+            tocContainer.className = 'table-of-contents';
+            tocContainer.innerHTML = '<h3>📑 Tabla de Contenidos</h3><ul></ul>';
+            
+            const tocList = tocContainer.querySelector('ul');
+
+            headings.forEach((heading, index) => {
+                if (!heading.id) {
+                    heading.id = `section-${index}`;
+                }
+
+                const li = document.createElement('li');
+                const a = document.createElement('a');
+                a.href = `#${heading.id}`;
+                a.textContent = heading.textContent;
+                a.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    heading.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                });
+                
+                li.appendChild(a);
+                tocList.appendChild(li);
+            });
+
+            main.insertBefore(tocContainer, main.firstChild);
+        }
+
+        generateTableOfContents();
+
+        // ============================================
+        // BOTÓN VOLVER AL INICIO
+        // ============================================
+        const scrollToTopBtn = document.getElementById('scrollToTop');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                scrollToTopBtn.style.display = 'flex';
+            } else {
+                scrollToTopBtn.style.display = 'none';
+            }
+        });
+
+        scrollToTopBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // ============================================
+        // MODO OSCURO
+        // ============================================
+        function initDarkMode() {
+            const toggle = document.getElementById('darkModeToggle');
+            let darkMode = localStorage.getItem('darkMode') === 'true';
+
+            const applyDarkMode = () => {
+                if (darkMode) {
+                    document.body.classList.add('dark-mode');
+                    toggle.innerHTML = '☀️';
+                } else {
+                    document.body.classList.remove('dark-mode');
+                    toggle.innerHTML = '🌙';
+                }
+            };
+
+            toggle.addEventListener('click', () => {
+                darkMode = !darkMode;
+                localStorage.setItem('darkMode', darkMode);
+                applyDarkMode();
+            });
+
+            applyDarkMode();
+        }
+
+        const darkModeToggle = document.createElement('button');
+        darkModeToggle.id = 'darkModeToggle';
+        darkModeToggle.innerHTML = '🌙';
+        document.body.appendChild(darkModeToggle);
+        initDarkMode();
+
+        // ============================================
+        // INTERACTIVIDAD EN MEDIA BOXES
+        // ============================================
+        const mediaBoxes = document.querySelectorAll('.image-box, .video-box, .game-box');
+        mediaBoxes.forEach(box => {
+            box.addEventListener('click', function() {
+                const placeholder = this.querySelector('.media-placeholder');
+                if (placeholder) {
+                    alert('Aquí puedes agregar: ' + placeholder.textContent + '\n\n✨ Reemplaza el placeholder con tu contenido real');
+                }
+            });
+        });
+
+        // ============================================
+        // ESTADÍSTICAS
+        // ============================================
+        console.log('✨ Guía Visual Basic cargada correctamente');
+        console.log(`📍 URL: ${location.href}`);
+        console.log(`⏰ Hora: ${new Date().toLocaleString('es-ES')}`);
+        console.log(`📊 Secciones cargadas: ${subtemas.length}`);
